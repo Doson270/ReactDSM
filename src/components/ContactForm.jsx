@@ -19,14 +19,22 @@ export default function ContactForm() {
     setStatus("sending");
 
     emailjs.sendForm(
-      process.env.REACT_APP_EMAILJS_SERVICE_ID,
-      process.env.REACT_APP_EMAILJS_TEMPLATE_ID,
+      import.meta.env.VITE_EMAILJS_SERVICE_ID,
+      import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
       form.current,
-      process.env.REACT_APP_EMAILJS_PUBLIC_KEY
+      {
+        publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
+      }
     )
     .then(() => {
       setStatus("success");
       form.current.reset();
+
+      if (window.gtag) {
+        window.gtag('event', 'conversion', {
+          'send_to': 'AW-18085079647/vELTCOrkhpscEN_U0a9D'
+        });
+      }
     })
     .catch((error) => {
       setStatus("error");
