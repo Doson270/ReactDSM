@@ -36,11 +36,14 @@ export default function ContactForm() {
         });
       }
     })
-    .catch((error) => {
+.catch((error) => {
       setStatus("error");
-      console.error("EmailJS error:", error);
+      console.error("Détail complet de l'erreur EmailJS :", error);
+      // Affiche le texte exact renvoyé par l'API EmailJS
+      if (error && error.text) {
+        console.error("Message d'erreur EmailJS :", error.text);
+      }
     });
-  };
 
   if (status === "success") {
     return (
