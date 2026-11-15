@@ -44,6 +44,7 @@ export default function ContactForm() {
         console.error("Message d'erreur EmailJS :", error.text);
       }
     });
+  };
 
   if (status === "success") {
     return (
