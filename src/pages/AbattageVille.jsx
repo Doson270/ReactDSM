@@ -8,6 +8,29 @@ export default function AbattageVille() {
   const { villeSlug } = useParams();
   const ville = VILLES_GIRONDE.find((v) => v.slug === villeSlug) || VILLE_PAR_DEFAUT;
 
+  const handlePhoneClick = (e) => {
+    e.preventDefault();
+    const phoneUrl = "tel:+33776553370";
+    let called = false;
+
+    const triggerCall = () => {
+      if (!called) {
+        called = true;
+        window.location.href = phoneUrl;
+      }
+    };
+
+    if (window.gtag) {
+      window.gtag("event", "conversion", {
+        send_to: "AW-18085079647/vELTCOrkhpscEN_U0a9D",
+        event_callback: triggerCall,
+      });
+      setTimeout(triggerCall, 300);
+    } else {
+      triggerCall();
+    }
+  };
+
   // Maillage géographique
   let communesVoisines = VILLES_GIRONDE.filter(
     (v) => v.secteur === ville.secteur && v.slug !== ville.slug
@@ -47,26 +70,26 @@ export default function AbattageVille() {
 
   return (
     <div className="home-container" style={{ background: "#fdfdfd", color: "#2c3e50" }}>
-        <Helmet>
-            {/* Titre corrigé avec backticks pour bien évaluer les variables */}
-            <title>{`Abattage & Démontage d'Arbres à ${ville.name}${ville.cp} | DS Multiservices`}</title>
+      <Helmet>
+        {/* Titre corrigé avec backticks pour bien évaluer les variables */}
+        <title>{`Abattage & Démontage d'Arbres à ${ville.name} (${ville.cp}) | DS Multiservices`}</title>
 
-            {/* Meta description avec fallback sécurisé */}
-            <meta 
-            name="description" 
-            content={`Entreprise spécialisée dans l'abattage d'arbres complexes, démontage avec rétention et mise en sécurité à ${ville.name}${ville.cp}. Devis gratuit.`} 
-            />
+        {/* Meta description avec fallback sécurisé */}
+        <meta 
+          name="description" 
+          content={`Entreprise spécialisée dans l'abattage d'arbres complexes, démontage avec rétention et mise en sécurité à ${ville.name} (${ville.cp}). Devis gratuit.`} 
+        />
 
-            {/* URL canonique stricte */}
-            <link rel="canonical" href={`https://dsmultiservices.fr/abattage/${ville.slug}`}/>
+        {/* URL canonique stricte */}
+        <link rel="canonical" href={`https://dsmultiservices.fr/abattage/${ville.slug}`} />
 
-            {/* Schema JSON-LD */}
-            {schemaData && (
-            <script type="application/ld+json">
-                {JSON.stringify(schemaData)}
-            </script>
-            )}
-        </Helmet>
+        {/* Schema JSON-LD */}
+        {schemaData && (
+          <script type="application/ld+json">
+            {JSON.stringify(schemaData)}
+          </script>
+        )}
+      </Helmet>
 
       <Navbar />
 
@@ -90,12 +113,16 @@ export default function AbattageVille() {
             Intervention Sécurisée - {nomSecteur}
           </span>
           <h1 style={{ fontSize: "clamp(2rem, 4vw, 3.2rem)", fontFamily: "'Playfair Display', serif", margin: "15px 0 20px" }}>
-            Abattage & Démontage d'Arbres à {ville.name} ({ville.cp})
+            Abattage &amp; Démontage d'Arbres à {ville.name} ({ville.cp})
           </h1>
           <p style={{ fontSize: "1.15rem", lineHeight: "1.6", opacity: 0.9, marginBottom: "30px" }}>
             Suppression d'arbres dangereux, malades ou gênants sur la commune de {ville.name}. Démontage minutieux par rétention en milieu contraint.
           </p>
-          <a href="tel:+33776553370" style={{ background: "#c5a358", color: "white", padding: "14px 30px", borderRadius: "30px", textDecoration: "none", fontWeight: "bold", display: "inline-block" }}>
+          <a
+            href="tel:+33776553370"
+            onClick={handlePhoneClick}
+            style={{ background: "#c5a358", color: "white", padding: "14px 30px", borderRadius: "30px", textDecoration: "none", fontWeight: "bold", display: "inline-block" }}
+          >
             Demander un Devis Abattage à {ville.name}
           </a>
         </div>
@@ -109,7 +136,7 @@ export default function AbattageVille() {
             Spécialiste de l’abattage délicat à {ville.name}
           </h2>
           <p style={{ lineHeight: "1.7", color: "#444", fontSize: "1.05rem", marginBottom: "20px" }}>
-            Lorsque l'emplacement d'un arbre ne permet pas un abattage direct au sol (proximité de maisons, lignes électriques, vérandas à {ville.name}), nous utilisons la technique du <strong>démontage avec rétention</strong>. Les branches et sections de trône sont coupées puis descendues délicatement au cordage sans aucun risque pour vos infrastructures.
+            Lorsque l'emplacement d'un arbre ne permet pas un abattage direct au sol (proximité de maisons, lignes électriques, vérandas à {ville.name}), nous utilisons la technique du <strong>démontage avec rétention</strong>. Les branches et sections de tronc sont coupées puis descendues délicatement au cordage sans aucun risque pour vos infrastructures.
           </p>
         </section>
 
@@ -124,7 +151,7 @@ export default function AbattageVille() {
             <p style={{ color: "#666", fontSize: "0.95rem" }}>Découpe tronçon par tronçon avec système de poulies et cordages au-dessus des zones sensibles.</p>
           </div>
           <div style={{ background: "white", padding: "30px", borderRadius: "12px", boxShadow: "0 5px 15px rgba(0,0,0,0.05)", borderLeft: "4px solid #c5a358" }}>
-            <h3 style={{ color: "#1a3c34", fontSize: "1.2rem", marginBottom: "10px" }}>Dessouchage & Grignotage</h3>
+            <h3 style={{ color: "#1a3c34", fontSize: "1.2rem", marginBottom: "10px" }}>Dessouchage &amp; Grignotage</h3>
             <p style={{ color: "#666", fontSize: "0.95rem" }}>Rogneuse de souche pour éliminer les racines et remettre le terrain au propre après abattage.</p>
           </div>
         </section>

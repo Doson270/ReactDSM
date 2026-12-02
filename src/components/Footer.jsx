@@ -2,6 +2,29 @@ import React from "react";
 import { Link } from "react-router-dom";
 
 export default function Footer() {
+  const handlePhoneClick = (e) => {
+    e.preventDefault();
+    const phoneUrl = "tel:+33776553370";
+    let called = false;
+
+    const triggerCall = () => {
+      if (!called) {
+        called = true;
+        window.location.href = phoneUrl;
+      }
+    };
+
+    if (window.gtag) {
+      window.gtag("event", "conversion", {
+        send_to: "AW-18085079647/vELTCOrkhpscEN_U0a9D",
+        event_callback: triggerCall,
+      });
+      setTimeout(triggerCall, 300);
+    } else {
+      triggerCall();
+    }
+  };
+
   const villes = [
     "Bordeaux", 
     "Mérignac", 
@@ -49,7 +72,7 @@ export default function Footer() {
             <li><Link to="/zones-intervention" style={{ color: "#c5a358", fontWeight: "bold" }}>Zones d'intervention</Link></li>
             <li><Link to="/pourquoi-nous" style={{ color: "white" }}>L'Expertise</Link></li>
             <li><Link to="/faq" style={{ color: "white" }}>FAQ</Link></li>
-            <li><Link to="/contact" style={{ color: "white" }}>Contact & Devis</Link></li>
+            <li><Link to="/contact" style={{ color: "white" }}>Contact &amp; Devis</Link></li>
             <li><Link to="/mentions-legales" style={{ color: "white" }}>Mentions légales</Link></li>
           </ul>
         </div>
@@ -89,11 +112,15 @@ export default function Footer() {
         <div className="footer-section">
           <h4 style={{ color: "#c5a358", marginBottom: "20px" }}>Contact</h4>
           <p style={{ fontSize: "0.9rem", marginBottom: "10px" }}>
-            <a href="tel:+33776553370" style={{ color: "white", textDecoration: "none" }}>
+            <a
+              href="tel:+33776553370"
+              onClick={handlePhoneClick}
+              style={{ color: "white", textDecoration: "none" }}
+            >
               07 76 55 33 70
             </a>
           </p>
-          <p style={{ fontSize: "0.9rem", marginBottom: "10px" }}>Bordeaux & Gironde</p>
+          <p style={{ fontSize: "0.9rem", marginBottom: "10px" }}>Bordeaux &amp; Gironde</p>
           <p style={{ fontSize: "0.9rem", opacity: 0.8 }}>Disponible du Lundi au Samedi</p>
         </div>
 

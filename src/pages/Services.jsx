@@ -4,6 +4,29 @@ import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 
 export default function Services() {
+  const handlePhoneClick = (e) => {
+    e.preventDefault();
+    const phoneUrl = "tel:+33776553370";
+    let called = false;
+
+    const triggerCall = () => {
+      if (!called) {
+        called = true;
+        window.location.href = phoneUrl;
+      }
+    };
+
+    if (window.gtag) {
+      window.gtag("event", "conversion", {
+        send_to: "AW-18085079647/vELTCOrkhpscEN_U0a9D",
+        event_callback: triggerCall,
+      });
+      setTimeout(triggerCall, 300);
+    } else {
+      triggerCall();
+    }
+  };
+
   const servicesList = [
     {
       title: "Élagage",
@@ -25,9 +48,9 @@ export default function Services() {
   return (
     <div className="services-page">
       <Helmet>
-        <title>Élagage, Taille de Haies & Entretien Jardin Bordeaux | DS Multiservices</title>
+        <title>Élagage, Taille de Haies &amp; Entretien Jardin Bordeaux | DS Multiservices</title>
         <meta name="description" content="DS Multiservices propose l'élagage, la taille de haies et l'entretien de jardin à Bordeaux et en Gironde. Devis gratuit, intervention rapide." />
-        <meta property="og:title" content="Services Élagage & Jardinage Bordeaux | DS Multiservices" />
+        <meta property="og:title" content="Services Élagage &amp; Jardinage Bordeaux | DS Multiservices" />
         <meta property="og:description" content="Élagage, taille de haies et entretien de jardin à Bordeaux et en Gironde. Devis gratuit." />
         <meta property="og:url" content="https://dsmultiservices.fr/services" />
         <meta property="og:type" content="website" />
@@ -44,7 +67,7 @@ export default function Services() {
       }}>
         <div data-aos="fade-down">
           <span className="subtitle" style={{ color: "var(--accent)", letterSpacing: "3px" }}>NOS EXPERTISES</span>
-          <h1 style={{ fontSize: "3rem", marginTop: "10px" }}>Élagage, Taille de Haies & Entretien de Jardin à Bordeaux</h1>
+          <h1 style={{ fontSize: "3rem", marginTop: "10px" }}>Élagage, Taille de Haies &amp; Entretien de Jardin à Bordeaux</h1>
         </div>
       </header>
 
@@ -84,28 +107,16 @@ export default function Services() {
         <Link to="/contact" className="btn">Demander mon étude gratuite</Link>
       </section>
 
-<a 
-  href="tel:+33776553370" 
-  className="floating-call" 
-  aria-label="Appeler DS Multiservices"
-  onClick={(e) => {
-    // Étape 1 : On vérifie dans la console que le clic fonctionne
-    console.log("Clic sur le bouton d'appel détecté");
-
-    if (window.gtag) {
-      window.gtag('event', 'conversion', {
-        'send_to': 'AW-18085079647/vELTCOrkhpscEN_U0a9D',
-        'event_callback': () => console.log("Signal de conversion envoyé à Google avec succès !")
-      });
-    } else {
-      console.warn("Attention : window.gtag n'est pas défini. Vérifiez index.html");
-    }
-  }}
->
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
-    <path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/>
-  </svg>
-</a>
+      <a
+        href="tel:+33776553370"
+        className="floating-call"
+        aria-label="Appeler DS Multiservices"
+        onClick={handlePhoneClick}
+      >
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+          <path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/>
+        </svg>
+      </a>
     </div>
   );
 }

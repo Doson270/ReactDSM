@@ -9,6 +9,29 @@ import imgmap from "../assets/gallery/imgmaps.webp";
 import tailledehaie from "../assets/gallery/taille-de-haie.webp";
 
 export default function Home() {
+  const handlePhoneClick = (e) => {
+    e.preventDefault();
+    const phoneUrl = "tel:+33776553370";
+    let called = false;
+
+    const triggerCall = () => {
+      if (!called) {
+        called = true;
+        window.location.href = phoneUrl;
+      }
+    };
+
+    if (window.gtag) {
+      window.gtag("event", "conversion", {
+        send_to: "AW-18085079647/vELTCOrkhpscEN_U0a9D",
+        event_callback: triggerCall,
+      });
+      setTimeout(triggerCall, 300);
+    } else {
+      triggerCall();
+    }
+  };
+
   const services = [
     { 
       title: "Élagage & Taille", 
@@ -109,9 +132,9 @@ export default function Home() {
   return (
     <div className="home-container" style={{ background: "#fdfdfd" }}>
       <Helmet>
-        <title>DS Multiservices | Élagage, Abattage & Taille de Haies à Bordeaux & Gironde (33)</title>
+        <title>DS Multiservices | Élagage, Abattage &amp; Taille de Haies à Bordeaux &amp; Gironde (33)</title>
         <meta name="description" content="Expert élagueur à Bordeaux, Libourne et toute la Gironde (33). Devis gratuit sous 48h. Travaux assurés RC Pro, évacuation des déchets verts. Intervention rapide 7j/7." />
-        <meta property="og:title" content="DS Multiservices | Élagage, Abattage & Taille de Haies en Gironde" />
+        <meta property="og:title" content="DS Multiservices | Élagage, Abattage &amp; Taille de Haies en Gironde" />
         <meta property="og:description" content="Artisan élagueur paysagiste en Gironde (33). Devis gratuit sous 48h. Élagage, abattage délicat et taille de haies." />
         <meta property="og:url" content="https://dsmultiservices.fr/" />
         <meta property="og:type" content="website" />
@@ -148,10 +171,10 @@ export default function Home() {
 
         <div data-aos="fade-down" style={{ position: "relative", zIndex: 2 }}>
           <h1 style={{ fontSize: "clamp(2.2rem, 7vw, 3.8rem)", marginBottom: "15px", fontFamily: "'Playfair Display', serif", fontWeight: 900 }}>
-            Élagage, Abattage & Taille de Haie en Gironde
+            Élagage, Abattage &amp; Taille de Haie en Gironde
           </h1>
           <p style={{ fontSize: "1.25rem", marginBottom: "40px", opacity: 0.9, maxWidth: "800px", margin: "0 auto 40px" }}>
-            Intervention rapide & Urgence 7j/7 sur Bordeaux, Libourne et toute la Gironde (33). Devis gratuit sous 48h.
+            Intervention rapide &amp; Urgence 7j/7 sur Bordeaux, Libourne et toute la Gironde (33). Devis gratuit sous 48h.
           </p>
 
           <div style={{ marginBottom: "20px", display: "flex", flexDirection: "column", alignItems: "center", gap: "15px" }}>
@@ -159,11 +182,7 @@ export default function Home() {
               href="tel:+33776553370"
               className="btn"
               style={{ padding: "15px 40px", fontSize: "1.1rem", width: "100%", maxWidth: "320px", textAlign: "center", boxSizing: "border-box" }}
-              onClick={() => {
-                if (window.gtag) {
-                  window.gtag('event', 'conversion', { 'send_to': 'AW-18085079647/vELTCOrkhpscEN_U0a9D' });
-                }
-              }}
+              onClick={handlePhoneClick}
             >
               Appeler pour un Devis Gratuit
             </a>
@@ -226,11 +245,7 @@ export default function Home() {
             href="tel:+33776553370"
             className="btn"
             style={{ padding: "15px 40px", fontSize: "1rem" }}
-            onClick={() => {
-              if (window.gtag) {
-                window.gtag('event', 'conversion', { 'send_to': 'AW-18085079647/vELTCOrkhpscEN_U0a9D' });
-              }
-            }}
+            onClick={handlePhoneClick}
           >
             Appeler pour un Devis Gratuit
           </a>
@@ -360,7 +375,12 @@ export default function Home() {
       </section>
 
       {/* BOUTON FLOTTANT APPEL */}
-      <a href="tel:+33776553370" className="floating-call" aria-label="Appeler DS Multiservices">
+      <a
+        href="tel:+33776553370"
+        className="floating-call"
+        aria-label="Appeler DS Multiservices"
+        onClick={handlePhoneClick}
+      >
         <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
       </a>
     </div>

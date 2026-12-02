@@ -8,6 +8,29 @@ export default function ElagageVille() {
   const { villeSlug } = useParams();
   const ville = VILLES_GIRONDE.find((v) => v.slug === villeSlug) || VILLE_PAR_DEFAUT;
 
+  const handlePhoneClick = (e) => {
+    e.preventDefault();
+    const phoneUrl = "tel:+33776553370";
+    let called = false;
+
+    const triggerCall = () => {
+      if (!called) {
+        called = true;
+        window.location.href = phoneUrl;
+      }
+    };
+
+    if (window.gtag) {
+      window.gtag("event", "conversion", {
+        send_to: "AW-18085079647/vELTCOrkhpscEN_U0a9D",
+        event_callback: triggerCall,
+      });
+      setTimeout(triggerCall, 300);
+    } else {
+      triggerCall();
+    }
+  };
+
   // 1. Maillage géographique par secteur (minimum 5 communes proches)
   let communesVoisines = VILLES_GIRONDE.filter(
     (v) => v.secteur === ville.secteur && v.slug !== ville.slug
@@ -113,12 +136,16 @@ export default function ElagageVille() {
             Secteur {nomSecteur}
           </span>
           <h1 style={{ fontSize: "clamp(2rem, 4vw, 3.2rem)", fontFamily: "'Playfair Display', serif", margin: "15px 0 20px" }}>
-            Élagage & Entretien d'Arbres à {ville.name} ({ville.cp})
+            Élagage &amp; Entretien d'Arbres à {ville.name} ({ville.cp})
           </h1>
           <p style={{ fontSize: "1.15rem", lineHeight: "1.6", opacity: 0.9, marginBottom: "30px" }}>
             {accrocheTexte}
           </p>
-          <a href="tel:+33776553370" style={{ background: "#c5a358", color: "white", padding: "14px 30px", borderRadius: "30px", textDecoration: "none", fontWeight: "bold", display: "inline-block" }}>
+          <a
+            href="tel:+33776553370"
+            onClick={handlePhoneClick}
+            style={{ background: "#c5a358", color: "white", padding: "14px 30px", borderRadius: "30px", textDecoration: "none", fontWeight: "bold", display: "inline-block" }}
+          >
             Demander un Devis Gratuit à {ville.name}
           </a>
         </div>
@@ -132,7 +159,7 @@ export default function ElagageVille() {
             Pourquoi faire appel à un élagueur professionnel à {ville.name} ?
           </h2>
           <p style={{ lineHeight: "1.7", color: "#444", fontSize: "1.05rem", marginBottom: "20px" }}>
-            À {ville.name}, la végétation et le climat de la Gironde nécessitent un entretien régulier pour prévenir les risques de chute de branches lors des intempéries et préserver la santé des arbres. Que ce soit pour une <strong>taille de formation</strong>, un <strong>éclaircissage de crown</strong> ou l'émondage de branches gênantes à proximité des habitations ou des lignes électriques, DS Multiservices garantit une intervention sécurisée.
+            À {ville.name}, la végétation et le climat de la Gironde nécessitent un entretien régulier pour prévenir les risques de chute de branches lors des intempéries et préserver la santé des arbres. Que ce soit pour une <strong>taille de formation</strong>, un <strong>éclaircissage de couronne</strong> ou l'émondage de branches gênantes à proximité des habitations ou des lignes électriques, DS Multiservices garantit une intervention sécurisée.
           </p>
         </section>
 
@@ -143,7 +170,7 @@ export default function ElagageVille() {
           </h2>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))", gap: "25px" }}>
             <div style={{ background: "white", padding: "30px", borderRadius: "12px", boxShadow: "0 5px 15px rgba(0,0,0,0.05)", borderTop: "4px solid #c5a358" }}>
-              <h3 style={{ color: "#1a3c34", fontSize: "1.25rem", marginBottom: "12px" }}>Taille Raisonnée & Douce</h3>
+              <h3 style={{ color: "#1a3c34", fontSize: "1.25rem", marginBottom: "12px" }}>Taille Raisonnée &amp; Douce</h3>
               <p style={{ color: "#666", fontSize: "0.95rem", lineHeight: "1.6" }}>Respect de la physiologie de l'arbre sans mutilation pour maintenir son port naturel à {ville.name}.</p>
             </div>
             <div style={{ background: "white", padding: "30px", borderRadius: "12px", boxShadow: "0 5px 15px rgba(0,0,0,0.05)", borderTop: "4px solid #1a3c34" }}>
@@ -151,7 +178,7 @@ export default function ElagageVille() {
               <p style={{ color: "#666", fontSize: "0.95rem", lineHeight: "1.6" }}>Suppression du bois mort et des branches menaçantes au-dessus des toitures ou des clôtures à {ville.name}.</p>
             </div>
             <div style={{ background: "white", padding: "30px", borderRadius: "12px", boxShadow: "0 5px 15px rgba(0,0,0,0.05)", borderTop: "4px solid #c5a358" }}>
-              <h3 style={{ color: "#1a3c34", fontSize: "1.25rem", marginBottom: "12px" }}>Taille de Haies & Arbustes</h3>
+              <h3 style={{ color: "#1a3c34", fontSize: "1.25rem", marginBottom: "12px" }}>Taille de Haies &amp; Arbustes</h3>
               <p style={{ color: "#666", fontSize: "0.95rem", lineHeight: "1.6" }}>Entretien régulier ou rabattage de haies (thuyas, lauriers, cyprès) sur tout le secteur {ville.cp}.</p>
             </div>
           </div>
