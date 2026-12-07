@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import Navbar from "../components/Navbar";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
@@ -9,6 +9,15 @@ import imgmap from "../assets/gallery/imgmaps.webp";
 import tailledehaie from "../assets/gallery/taille-de-haie.webp";
 
 export default function Home() {
+  const [showCall, setShowCall] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setShowCall(window.scrollY > 450);
+    onScroll();
+    window.addEventListener("scroll", onScroll);
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   const handlePhoneClick = (e) => {
     e.preventDefault();
     const phoneUrl = "tel:+33776553370";
@@ -170,21 +179,27 @@ export default function Home() {
         />
 
         <div data-aos="fade-down" style={{ position: "relative", zIndex: 2 }}>
-          <h1 style={{ fontSize: "clamp(2.2rem, 7vw, 3.8rem)", marginBottom: "15px", fontFamily: "'Playfair Display', serif", fontWeight: 900 }}>
-            Élagueur à Libourne &amp; Bordeaux : élagage, abattage, taille de haie
+          <h1 style={{ fontSize: "clamp(2rem, 6vw, 3.5rem)", marginBottom: "10px", fontFamily: "'Playfair Display', serif", fontWeight: 900 }}>
+            Élagueur à Libourne &amp; Bordeaux
           </h1>
-          <p style={{ fontSize: "1.25rem", marginBottom: "40px", opacity: 0.9, maxWidth: "800px", margin: "0 auto 40px" }}>
+          <p style={{ fontSize: "1.15rem", fontWeight: "bold", margin: "0 auto 15px" }}>
+            Élagage, abattage, taille de haies
+          </p>
+          <p style={{ fontSize: "1.1rem", opacity: 0.9, maxWidth: "800px", margin: "0 auto 15px" }}>
             Devis gratuit sous 48h. Urgences 7j/7 dans toute la Gironde.
+          </p>
+          <p style={{ margin: "0 auto 25px", fontSize: "1rem", color: "#c5a358", fontWeight: "bold" }}>
+            <span style={{ color: "#ffc107" }}>★★★★★</span> +50 clients satisfaits en Gironde
           </p>
 
           <div style={{ marginBottom: "20px", display: "flex", flexDirection: "column", alignItems: "center", gap: "15px" }}>
             <a
               href="tel:+33776553370"
               className="btn"
-              style={{ padding: "15px 40px", fontSize: "1.1rem", width: "100%", maxWidth: "320px", textAlign: "center", boxSizing: "border-box" }}
+              style={{ padding: "15px 20px", fontSize: "1.1rem", width: "100%", maxWidth: "320px", textAlign: "center", boxSizing: "border-box" }}
               onClick={handlePhoneClick}
             >
-              07 76 55 33 70
+              📞 Appeler : 07 76 55 33 70
             </a>
 
             <span style={{ fontSize: "0.9rem", fontWeight: "bold", opacity: 0.8, margin: "5px 0", fontFamily: "sans-serif" }}>OU</span>
@@ -192,15 +207,11 @@ export default function Home() {
             <Link
               to="/contact"
               className="btn"
-              style={{ padding: "15px 40px", fontSize: "1.1rem", width: "100%", maxWidth: "320px", textAlign: "center", boxSizing: "border-box" }}
+              style={{ padding: "13px 20px", fontSize: "1rem", width: "100%", maxWidth: "320px", textAlign: "center", boxSizing: "border-box", background: "transparent", border: "2px solid #c5a358", color: "white" }}
             >
               Demander mon devis en ligne
             </Link>
           </div>
-
-          <p style={{ marginTop: "25px", fontSize: "1rem", color: "#c5a358", fontWeight: "bold" }}>
-            <span style={{ color: "#ffc107" }}>★★★★★</span> +50 clients satisfaits en Gironde
-          </p>
         </div>
       </header>
 
@@ -378,6 +389,7 @@ export default function Home() {
       <a
         href="tel:+33776553370"
         className="floating-call"
+        style={{ display: showCall ? undefined : "none" }}
         aria-label="Appeler DS Multiservices"
         onClick={handlePhoneClick}
       >
