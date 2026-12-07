@@ -159,7 +159,7 @@ export default function Home() {
         overflow: "hidden"
       }}>
         <img
-          src={imgaccueil}
+          src={imgarbre}
           alt="Élagage et abattage d'arbres en Gironde DS Multiservices"
           fetchPriority="high"
           style={{
@@ -171,10 +171,10 @@ export default function Home() {
 
         <div data-aos="fade-down" style={{ position: "relative", zIndex: 2 }}>
           <h1 style={{ fontSize: "clamp(2.2rem, 7vw, 3.8rem)", marginBottom: "15px", fontFamily: "'Playfair Display', serif", fontWeight: 900 }}>
-            Élagage, Abattage &amp; Taille de Haie en Gironde
+            Élagueur à Libourne &amp; Bordeaux : élagage, abattage, taille de haie
           </h1>
           <p style={{ fontSize: "1.25rem", marginBottom: "40px", opacity: 0.9, maxWidth: "800px", margin: "0 auto 40px" }}>
-            Intervention rapide &amp; Urgence 7j/7 sur Bordeaux, Libourne et toute la Gironde (33). Devis gratuit sous 48h.
+            Devis gratuit sous 48h. Urgences 7j/7 dans toute la Gironde.
           </p>
 
           <div style={{ marginBottom: "20px", display: "flex", flexDirection: "column", alignItems: "center", gap: "15px" }}>
@@ -184,7 +184,7 @@ export default function Home() {
               style={{ padding: "15px 40px", fontSize: "1.1rem", width: "100%", maxWidth: "320px", textAlign: "center", boxSizing: "border-box" }}
               onClick={handlePhoneClick}
             >
-              Appeler pour un Devis Gratuit
+              07 76 55 33 70
             </a>
 
             <span style={{ fontSize: "0.9rem", fontWeight: "bold", opacity: 0.8, margin: "5px 0", fontFamily: "sans-serif" }}>OU</span>
